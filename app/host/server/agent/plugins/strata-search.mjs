@@ -2,13 +2,15 @@
  * Registers the app's web search with the Harness's web seam (`ctx.web`), in place of the Harness's own backends that all need a service key.
  *
  *   config.provider   'duckduckgo' (default, no key), 'exa' or 'perplexity' (the person's own key, read from the environment variable
- *                     named by config.keyEnv, which the host sets; the key is never in the profile file).
+ *                     named by config.keyEnv, which the host sets; the key is never in the profile file), or 'youcom' (the free
+ *                     You.com MCP server, or the person's own You.com key from the same variable when one is saved).
  *
  * The profile pins `web.searchProvider` to the id registered here, so a second usable backend cannot make the choice ambiguous.
  * Plain ESM, loaded by absolute path like strata-gate.mjs; its only imports are the app's own search modules next to the host.
  */
 import { createDuckDuckGoSearch } from '../../web-search-ddg.mjs';
 import { createExaSearch, createPerplexitySearch } from '../../web-search-keyed.mjs';
+import { createYouComSearch } from '../../web-search-youcom.mjs';
 
 export const name = 'strata-web-search';
 export const inject = ['web'];
@@ -20,6 +22,7 @@ export function apply(ctx, config = {}) {
   const provider = pretend ? createDuckDuckGoSearch(pretend)
     : config.provider === 'exa' ? createExaSearch({ key: keyOf })
     : config.provider === 'perplexity' ? createPerplexitySearch({ key: keyOf })
+    : config.provider === 'youcom' ? createYouComSearch({ key: keyOf })
     : createDuckDuckGoSearch();
   ctx.web.registerSearchProvider(provider);
 }

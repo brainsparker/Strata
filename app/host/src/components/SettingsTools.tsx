@@ -35,7 +35,7 @@ export interface CustomTool {
 }
 export interface ToolsState {
   groups: ToolGroup[];
-  search: { provider: 'builtin' | 'exa' | 'perplexity' | 'deepseek'; keySet: boolean };
+  search: { provider: 'builtin' | 'exa' | 'perplexity' | 'deepseek' | 'youcom'; keySet: boolean };
   /** Skip the once-per-chat question before the first web search or page in Manual mode. Off unless the person turned it on. */
   webWithoutAsking: boolean;
   browser: { enabled: boolean; found: boolean; name: string | null; missing?: 'component' };
@@ -56,6 +56,7 @@ const SEARCH_CHOICES = [
   { value: 'exa', label: 'Exa (your own key)' },
   { value: 'perplexity', label: 'Perplexity (your own key)' },
   { value: 'deepseek', label: 'DeepSeek (your own key)' },
+  { value: 'youcom', label: 'You.com (no key needed, your own key optional)' },
 ];
 const KIND_CHOICES = [
   { value: 'instructions', label: 'Follow my instructions' },
@@ -145,7 +146,7 @@ export function SettingsTools({ preview }: { preview?: ToolsState }) {
     <section className="settings-section">
       <h2 className="h4" style={{ marginBottom: 10 }}>{tr('Web search')}</h2>
       <div className="st-card st-card--flush">
-        <Field label={tr('Where results come from')} hint={tr(keyed ? 'Searches use your own account with this service.' : 'Results come from DuckDuckGo, or from Bing when DuckDuckGo is busy. You do not need an account or a key.')}>
+        <Field label={tr('Where results come from')} hint={tr(state.search.provider === 'youcom' ? 'Searches go to You.com. Without a key they use its free service; with your own key they use your You.com account.' : keyed ? 'Searches use your own account with this service.' : 'Results come from DuckDuckGo, or from Bing when DuckDuckGo is busy. You do not need an account or a key.')}>
           <Select ariaLabel={tr('Where results come from')} value={state.search.provider} options={SEARCH_CHOICES} onChange={value => { setKey(''); void save({ search: { provider: value } }); }} />
         </Field>
         {keyed ? <Field label={tr('Your key')} hint={tr(state.search.keySet ? 'A key is saved on this computer. Enter a new one to replace it.' : 'Saved on this computer only. Strata never shows it again.')}>

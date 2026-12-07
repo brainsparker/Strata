@@ -16,7 +16,7 @@ import { GROUP_IDS, TOOL_GROUPS } from './tools-catalog.mjs';
 import { SHELLS, clampTimeoutSec } from './custom-command-run.mjs';
 import { MAX_BLOCKED, blockedForms, checkFolder } from './blocked-folders.mjs';
 
-export const SEARCH_PROVIDERS = ['builtin', 'exa', 'perplexity', 'deepseek'];
+export const SEARCH_PROVIDERS = ['builtin', 'exa', 'perplexity', 'deepseek', 'youcom'];
 const KINDS = ['instructions', 'command', 'server'];
 const NAME = /^[A-Za-z][A-Za-z0-9 _-]{0,39}$/;
 const MAX_CUSTOM = 40;

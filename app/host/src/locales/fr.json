@@ -3692,5 +3692,7 @@
   "s9215": "Retirer « {0} » de votre bibliothèque ?",
   "s9216": "Partager sur le réseau local",
   "s9217": "Basculez entre les versions installées du moteur ou supprimez celles inutilisées.",
-  "s9218": "Un modèle est en cours d’exécution. Déchargez-le d’abord dans Modèles, puis réessayez."
+  "s9218": "Un modèle est en cours d’exécution. Déchargez-le d’abord dans Modèles, puis réessayez.",
+  "s9219": "You.com (aucune clé nécessaire, votre propre clé en option)",
+  "s9220": "Les recherches sont envoyées à You.com. Sans clé, elles passent par son service gratuit ; avec votre propre clé, par votre compte You.com."
 }
